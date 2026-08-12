@@ -30,7 +30,6 @@ verify-matrix = "node scripts/verify-client-matrix.mjs"
 
 [targets.repository]
 dir = "."
-name = "hhm-clients-repository"
 
 [targets.c]
 dir = "clients/c"
@@ -46,18 +45,9 @@ adapter = "none"
 
 # TypeScript is the Node.js Zed target. Deno, Bun, and edge remain explicit
 # runtime entry points inside this package rather than unsupported Zed targets.
-[targets.nodejs]
-dir = "clients/typescript"
-name = "hhm-clients-typescript"
-adapter = "node"
-
 [targets.golang]
 dir = "clients/golang"
 adapter = "go"
-
-[targets.python]
-dir = "clients/python"
-adapter = "python"
 
 [targets.ruby]
 dir = "clients/ruby"
@@ -73,14 +63,11 @@ adapter = "rust"
 
 [targets.rust-wasm]
 dir = "clients/wasm"
-adapter = "node"
+adapter = "rust"
 
 [targets.dart]
 dir = "clients/dart"
 adapter = "dart"
-
-[targets.gleam]
-dir = "clients/gleam"
 
 [targets.erlang]
 dir = "clients/erlang"
@@ -100,6 +87,7 @@ adapter = "java"
 
 [targets.swift]
 dir = "clients/swift"
+adapter = "none"
 
 [targets.gleamlang]
 dir = "clients/gleamlang"
@@ -112,6 +100,7 @@ adapter = "none"
 [targets.typescript-nodejs]
 dir = "clients/typescript/nodejs"
 adapter = "node"
+name = "hhm-clients-typescript"
 
 [targets.typescript-deno]
 dir = "clients/typescript/deno"

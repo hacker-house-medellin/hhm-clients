@@ -1,7 +1,9 @@
 Gem::Specification.new do |spec|
   spec.name = "hhm-client"
   spec.version = "0.1.0"
-  spec.summary = "Ruby client SDK for hhm"
+  spec.summary = "Ruby client for hhm"
+  spec.authors = ["hacker-house-medellin contributors"]
+  spec.license = "MIT"
   spec.files = Dir["lib/**/*.rb"]
   spec.required_ruby_version = ">= 3.1"
 end

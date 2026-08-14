@@ -1,0 +1,343 @@
+{
+  "$schema": "./client-api.schema.json",
+  "package": {
+    "coordinate": "hacker-house-medellin/hhm-clients",
+    "description": "Canonical polyglot API contract for hacker-house-medellin/hhm-clients.",
+    "namespace": "Hhm"
+  },
+  "schemaVersion": 1,
+  "symbols": [
+    {
+      "definition": {
+        "fields": [
+          {
+            "name": "baseUrl",
+            "readonly": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "visibility": "public"
+          },
+          {
+            "name": "bearerToken",
+            "readonly": true,
+            "type": {
+              "item": {
+                "kind": "primitive",
+                "name": "string"
+              },
+              "kind": "optional"
+            },
+            "visibility": "public"
+          }
+        ],
+        "kind": "object"
+      },
+      "description": "Portable client construction options.",
+      "kind": "type",
+      "name": "HhmClientOptions",
+      "visibility": "public"
+    },
+    {
+      "definition": {
+        "fields": [
+          {
+            "name": "requestId",
+            "readonly": true,
+            "type": {
+              "kind": "primitive",
+              "name": "string"
+            },
+            "visibility": "private"
+          }
+        ],
+        "kind": "object"
+      },
+      "description": "Internal request correlation state.",
+      "kind": "type",
+      "name": "_HhmRequestContext",
+      "visibility": "private"
+    },
+    {
+      "description": "Transport abstraction implemented by runtime adapters.",
+      "kind": "interface",
+      "methods": [
+        {
+          "async": true,
+          "name": "send",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            },
+            {
+              "name": "body",
+              "type": {
+                "item": {
+                  "kind": "primitive",
+                  "name": "bytes"
+                },
+                "kind": "optional"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "HhmClientError"
+            }
+          ],
+          "visibility": "public"
+        }
+      ],
+      "name": "HhmTransport",
+      "visibility": "public"
+    },
+    {
+      "description": "Internal telemetry sink.",
+      "kind": "interface",
+      "methods": [
+        {
+          "async": false,
+          "name": "record",
+          "parameters": [
+            {
+              "name": "event",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "void"
+          },
+          "static": false,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "name": "_HhmTelemetrySink",
+      "visibility": "private"
+    },
+    {
+      "definition": {
+        "kind": "enum",
+        "values": [
+          "InvalidConfiguration",
+          "TransportFailure",
+          "Unauthorized",
+          "UnexpectedResponse"
+        ]
+      },
+      "description": "Stable cross-runtime error categories.",
+      "kind": "type",
+      "name": "HhmClientError",
+      "visibility": "public"
+    },
+    {
+      "constructors": [
+        {
+          "async": false,
+          "name": "new",
+          "parameters": [
+            {
+              "name": "options",
+              "type": {
+                "kind": "named",
+                "name": "HhmClientOptions"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "named",
+            "name": "HhmClient"
+          },
+          "static": true,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "HhmClientError"
+            }
+          ],
+          "visibility": "public"
+        }
+      ],
+      "description": "Standard public client entry point.",
+      "fields": [
+        {
+          "name": "options",
+          "readonly": true,
+          "type": {
+            "kind": "named",
+            "name": "HhmClientOptions"
+          },
+          "visibility": "private"
+        }
+      ],
+      "implements": [],
+      "kind": "class",
+      "methods": [
+        {
+          "async": true,
+          "name": "health",
+          "parameters": [],
+          "returns": {
+            "kind": "primitive",
+            "name": "boolean"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "HhmClientError"
+            }
+          ],
+          "visibility": "public"
+        },
+        {
+          "async": true,
+          "name": "_request",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            },
+            {
+              "name": "context",
+              "type": {
+                "kind": "named",
+                "name": "_HhmRequestContext"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [
+            {
+              "kind": "named",
+              "name": "HhmClientError"
+            }
+          ],
+          "visibility": "private"
+        }
+      ],
+      "name": "HhmClient",
+      "visibility": "public"
+    },
+    {
+      "constructors": [
+        {
+          "async": false,
+          "name": "new",
+          "parameters": [],
+          "returns": {
+            "kind": "named",
+            "name": "_HhmRequestBuilder"
+          },
+          "static": true,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "description": "Internal request builder.",
+      "fields": [],
+      "implements": [],
+      "kind": "class",
+      "methods": [
+        {
+          "async": false,
+          "name": "build",
+          "parameters": [
+            {
+              "name": "path",
+              "type": {
+                "kind": "primitive",
+                "name": "string"
+              }
+            }
+          ],
+          "returns": {
+            "kind": "primitive",
+            "name": "bytes"
+          },
+          "static": false,
+          "throws": [],
+          "visibility": "private"
+        }
+      ],
+      "name": "_HhmRequestBuilder",
+      "visibility": "private"
+    },
+    {
+      "async": false,
+      "description": "Construct the standard client entry point.",
+      "kind": "function",
+      "name": "createHhmClient",
+      "parameters": [
+        {
+          "name": "options",
+          "type": {
+            "kind": "named",
+            "name": "HhmClientOptions"
+          }
+        }
+      ],
+      "returns": {
+        "kind": "named",
+        "name": "HhmClient"
+      },
+      "static": true,
+      "throws": [
+        {
+          "kind": "named",
+          "name": "HhmClientError"
+        }
+      ],
+      "visibility": "public"
+    },
+    {
+      "async": false,
+      "description": "Normalize a base URL without network access.",
+      "kind": "function",
+      "name": "_normalizeHhmBaseUrl",
+      "parameters": [
+        {
+          "name": "baseUrl",
+          "type": {
+            "kind": "primitive",
+            "name": "string"
+          }
+        }
+      ],
+      "returns": {
+        "kind": "primitive",
+        "name": "string"
+      },
+      "static": true,
+      "throws": [
+        {
+          "kind": "named",
+          "name": "HhmClientError"
+        }
+      ],
+      "visibility": "private"
+    }
+  ]
+}
